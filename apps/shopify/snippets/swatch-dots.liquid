@@ -1,0 +1,11 @@
+{%- for option in product.options_with_values -%}
+  {%- assign oname = option.name | downcase -%}
+  {%- if oname == 'color' or oname == 'colour' -%}
+    <span class="dots" aria-label="{{ option.values | join: ', ' }}">
+      {%- for v in option.values -%}
+        {%- capture hex -%}{% render 'color-hex', name: v %}{%- endcapture -%}
+        <i class="dot{% if hex == '#FFFFFF' %} dot--light{% endif %}" style="background:{{ hex | strip }}" title="{{ v | escape }}"></i>
+      {%- endfor -%}
+    </span>
+  {%- endif -%}
+{%- endfor -%}

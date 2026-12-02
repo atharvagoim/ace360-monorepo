@@ -1,0 +1,15 @@
+<div class="wrap page-pad">
+  <nav class="breadcrumb"><a href="{{ routes.root_url }}">Home</a><span>/</span><strong>Collections</strong></nav>
+  <h1 class="h1">Collections</h1>
+  <div class="ccards ccards--list">
+    {%- for collection in collections -%}
+      <a class="ccard" href="{{ collection.url }}">
+        {%- if collection.featured_image -%}<img src="{{ collection.featured_image | image_url: width: 600 }}" alt="" loading="lazy" width="277" height="345">{%- else -%}{{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}{%- endif -%}
+        <span class="ccard__text"><small>{{ collection.products_count }} PRODUCTS</small><strong>{{ collection.title }}</strong><em>Explore {% render 'icon', name: 'arrow-right', size: 12 %}</em></span>
+      </a>
+    {%- endfor -%}
+  </div>
+</div>
+{% schema %}
+{ "name": "Collection list", "settings": [] }
+{% endschema %}

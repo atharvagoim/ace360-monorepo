@@ -1,0 +1,45 @@
+{%- comment -%}
+  Renders the product's real image when one exists, otherwise the bundled demo
+  photo that matches its SKU.  Params: product, ctx (card | feat | like), eager (bool)
+{%- endcomment -%}
+{%- assign sku = product.variants.first.sku | upcase -%}
+{%- assign file = '' -%}
+{%- case ctx -%}
+  {%- when 'feat' -%}
+    {%- case sku -%}
+      {%- when 'MTS001' -%}{%- assign file = 'feat-1.jpg' -%}
+      {%- when 'WTS001' -%}{%- assign file = 'feat-2.jpg' -%}
+      {%- when 'MTS002' -%}{%- assign file = 'feat-3.jpg' -%}
+      {%- when 'WJN001' -%}{%- assign file = 'feat-4.jpg' -%}
+      {%- when 'MJN001' -%}{%- assign file = 'feat-5.jpg' -%}
+      {%- when 'WSH001' -%}{%- assign file = 'feat-6.jpg' -%}
+    {%- endcase -%}
+  {%- when 'like' -%}
+    {%- case sku -%}
+      {%- when 'MTS002' -%}{%- assign file = 'like-1.jpg' -%}
+      {%- when 'MJN002' -%}{%- assign file = 'like-2.jpg' -%}
+      {%- when 'MSH002' -%}{%- assign file = 'like-3.jpg' -%}
+      {%- when 'WTS001' -%}{%- assign file = 'like-4.jpg' -%}
+    {%- endcase -%}
+{%- endcase -%}
+{%- if file == '' -%}
+  {%- case sku -%}
+    {%- when 'MTS001' -%}{%- assign file = 'product-1.jpg' -%}
+    {%- when 'MTS002' -%}{%- assign file = 'product-2.jpg' -%}
+    {%- when 'MJN001' -%}{%- assign file = 'product-3.jpg' -%}
+    {%- when 'WTS002' -%}{%- assign file = 'product-8.jpg' -%}
+    {%- when 'MJN002' -%}{%- assign file = 'product-4.jpg' -%}
+    {%- when 'MSH001' -%}{%- assign file = 'product-5.jpg' -%}
+    {%- when 'MSH002' -%}{%- assign file = 'product-6.jpg' -%}
+    {%- when 'WTS001' -%}{%- assign file = 'product-7.jpg' -%}
+    {%- when 'WJN001' -%}{%- assign file = 'product-9.jpg' -%}
+    {%- when 'WSH001' -%}{%- assign file = 'feat-6.jpg' -%}
+  {%- endcase -%}
+{%- endif -%}
+{%- if product.featured_media -%}
+  <img src="{{ product.featured_media | image_url: width: 800 }}" srcset="{{ product.featured_media | image_url: width: 400 }} 400w, {{ product.featured_media | image_url: width: 800 }} 800w" sizes="(min-width: 1024px) 380px, 50vw" alt="{{ product.featured_media.alt | default: product.title | escape }}" width="{{ product.featured_media.width }}" height="{{ product.featured_media.height }}" {% unless eager %}loading="lazy"{% endunless %}>
+{%- elsif file != '' -%}
+  <img src="{{ file | asset_url }}" alt="{{ product.title | escape }}" width="400" height="533" {% unless eager %}loading="lazy"{% endunless %}>
+{%- else -%}
+  {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+{%- endif -%}

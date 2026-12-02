@@ -1,0 +1,17 @@
+{%- comment -%}
+  Badge from a product tag formatted  badge:Label:style   (style = light | dark | accent)
+  Optional overrides: text, style, hide.   Params: product
+{%- endcomment -%}
+{%- if hide -%}
+{%- elsif text != blank -%}
+  <span class="badge badge--{{ style | default: 'light' }}">{{ text | upcase }}</span>
+{%- else -%}
+  {%- for t in product.tags -%}
+    {%- if t contains 'badge:' -%}
+      {%- assign parts = t | split: ':' -%}
+      {%- assign bstyle = parts[2] | default: 'light' -%}
+      <span class="badge badge--{{ bstyle }}">{{ parts[1] | upcase }}</span>
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}

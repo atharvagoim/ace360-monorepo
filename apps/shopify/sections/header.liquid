@@ -1,0 +1,68 @@
+{%- liquid
+  assign active = ''
+  assign placeholder = 'Search'
+  case template.name
+    when 'index'
+      assign active = 'new-arrivals'
+      assign placeholder = section.settings.placeholder_home
+    when 'collection'
+      assign placeholder = section.settings.placeholder_collection
+      assign active = 'men'
+      if collection.handle == 'women' or collection.handle == 'new-arrivals' or collection.handle == 'best-sellers'
+        assign active = collection.handle
+      endif
+    when 'product'
+      assign placeholder = section.settings.placeholder_product
+      assign active = 'men'
+      for t in product.tags
+        if t == 'Women' or t == 'women'
+          assign active = 'women'
+        endif
+      endfor
+  endcase
+  assign menu = linklists[section.settings.menu]
+-%}
+<header class="site-header" data-site-header>
+  <div class="site-header__inner wrap">
+    <a class="logo" href="{{ routes.root_url }}">{{ settings.brand_name | default: shop.name }}</a>
+    <nav class="main-nav" aria-label="Primary">
+      {%- if menu != blank and menu.links.size > 0 -%}
+        {%- for link in menu.links -%}
+          {%- assign k = link.title | handleize -%}
+          <a href="{{ link.url }}"{% if k == active %} class="is-active" aria-current="page"{% endif %}>{{ link.title }}</a>
+        {%- endfor -%}
+      {%- else -%}
+        <a href="{{ routes.collections_url }}/men"{% if active == 'men' %} class="is-active" aria-current="page"{% endif %}>Men</a>
+        <a href="{{ routes.collections_url }}/women"{% if active == 'women' %} class="is-active" aria-current="page"{% endif %}>Women</a>
+        <a href="{{ routes.collections_url }}/new-arrivals"{% if active == 'new-arrivals' %} class="is-active" aria-current="page"{% endif %}>New Arrivals</a>
+        <a href="{{ routes.collections_url }}/best-sellers"{% if active == 'best-sellers' %} class="is-active" aria-current="page"{% endif %}>Best Sellers</a>
+      {%- endif -%}
+    </nav>
+    <div class="header-actions">
+      <form class="search" action="{{ routes.search_url }}" method="get" role="search">
+        <span class="search__icon">{% render 'icon', name: 'search', size: 14 %}</span>
+        <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ placeholder }}" aria-label="Search">
+      </form>
+      {%- if template.name == 'collection' -%}
+        <a class="icon-btn" href="{{ routes.search_url }}" aria-label="Search">{% render 'icon', name: 'search', size: 20 %}</a>
+      {%- endif -%}
+      <a class="icon-btn" href="{{ routes.root_url }}#wishlist" data-wishlist-link aria-label="Wishlist">
+        {% render 'icon', name: 'heart', size: 20 %}<span class="count-badge" data-wishlist-count hidden>0</span>
+      </a>
+      <a class="icon-btn" href="{{ routes.cart_url }}" aria-label="Bag">
+        {% render 'icon', name: 'bag', size: 20 %}<span class="count-badge" data-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span>
+      </a>
+    </div>
+  </div>
+</header>
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    { "type": "text", "id": "placeholder_home", "label": "Search placeholder (home)", "default": "Search essentials..." },
+    { "type": "text", "id": "placeholder_collection", "label": "Search placeholder (collection)", "default": "Search silhouettes, denim..." },
+    { "type": "text", "id": "placeholder_product", "label": "Search placeholder (product)", "default": "Search streetwear, tees..." }
+  ]
+}
+{% endschema %}

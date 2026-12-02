@@ -1,0 +1,10 @@
+{
+  "general": {
+    "search": "Search",
+    "cart": "Bag",
+    "wishlist": "Wishlist",
+    "add_to_bag": "ADD TO BAG",
+    "sold_out": "SOLD OUT",
+    "unavailable": "UNAVAILABLE"
+  }
+}

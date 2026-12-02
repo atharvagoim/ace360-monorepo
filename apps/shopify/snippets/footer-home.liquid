@@ -1,0 +1,46 @@
+<div class="footer footer--home">
+  <div class="wrap">
+    <div class="footer__grid footer__grid--home">
+      <div class="footer__brand">
+        <a class="logo logo--lg" href="{{ routes.root_url }}">{{ settings.brand_name }}</a>
+        <p>Elevated everyday essentials engineered for modern living. Designed in Bengaluru, crafted across India.</p>
+        <h4 class="footer__label">Get 10% off your first order</h4>
+        {% render 'newsletter-form', placeholder: 'Enter your email', button: 'JOIN' %}
+      </div>
+      <div>
+        <h4 class="footer__head footer__head--home">Customer Care</h4>
+        <ul>
+          <li><a href="{{ shop.shipping_policy.url | default: '/policies/shipping-policy' }}">Shipping Policy</a></li>
+          <li><a href="{{ shop.refund_policy.url | default: '/policies/refund-policy' }}">Return Policy</a></li>
+          <li><a href="{{ routes.root_url }}pages/track-order">Track Order</a></li>
+          <li><a href="{{ routes.root_url }}pages/contact">Customer Care</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer__head footer__head--home">Company</h4>
+        <ul>
+          <li><a href="{{ routes.root_url }}pages/about-us">About Us</a></li>
+          <li><a href="{{ routes.root_url }}pages/sustainability">Sustainability</a></li>
+          <li><a href="{{ shop.terms_of_service.url | default: '/policies/terms-of-service' }}">Terms &amp; Conditions</a></li>
+          <li><a href="{{ shop.privacy_policy.url | default: '/policies/privacy-policy' }}">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer__head footer__head--home">Secure Payments</h4>
+        <p class="footer__secure">Encrypted 256-bit checkout supporting major Indian payment networks.</p>
+        <ul class="chips chips--wrap mono">
+          <li>UPI</li><li>CARDS</li><li>NETBANKING</li><li>COD</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>{{ settings.copyright_text }}</p>
+      <ul class="footer__links">
+        <li><a href="{{ shop.shipping_policy.url | default: '/policies/shipping-policy' }}">Shipping Policy</a></li>
+        <li><a href="{{ shop.refund_policy.url | default: '/policies/refund-policy' }}">Return Policy</a></li>
+        <li><a href="{{ shop.terms_of_service.url | default: '/policies/terms-of-service' }}">Terms &amp; Conditions</a></li>
+        <li><a href="{{ shop.privacy_policy.url | default: '/policies/privacy-policy' }}">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,19 @@
+{
+  "name": "ace360",
+  "private": true,
+  "description": "ACE360 assignments monorepo \u2014 five projects plus a deployable preview hub",
+  "scripts": {
+    "start": "node start.js",
+    "dev:hub": "node start.js",
+    "dev:nextjs": "npm --prefix apps/nextjs install && npm --prefix apps/nextjs run dev",
+    "build:nextjs": "npm --prefix apps/nextjs install && npm --prefix apps/nextjs run build",
+    "previews": "node scripts/build-previews.mjs all",
+    "previews:nextjs": "node scripts/build-previews.mjs nextjs",
+    "previews:php": "node scripts/build-previews.mjs php",
+    "previews:laravel": "node scripts/build-previews.mjs laravel",
+    "previews:flutter": "node scripts/build-previews.mjs flutter"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

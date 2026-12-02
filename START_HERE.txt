@@ -1,0 +1,17 @@
+ACE360 — how to run
+===================
+
+1. Install Node.js (version 18 or newer) from https://nodejs.org  (skip if you already have it)
+
+2. Start it — pick ONE:
+     Windows : double-click  start.bat
+     Mac     : double-click  start.command   (or run:  node start.js)
+     Any OS  : open a terminal in THIS folder and run:   npm start
+
+3. Your browser opens http://localhost:4000 with all 5 projects:
+   Flutter, Laravel, Next.js, PHP, Shopify (plus a "Download everything" button).
+
+Nothing else needs to be installed to view the previews.
+Press Ctrl+C in the terminal (or close the window) to stop.
+
+Going to Vercel instead? See README.md.

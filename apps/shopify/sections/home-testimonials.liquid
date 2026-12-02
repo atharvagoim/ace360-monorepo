@@ -1,0 +1,43 @@
+<section class="testi" aria-labelledby="TestiHeading">
+  <div class="wrap">
+    <div class="testi__head">
+      <p class="stars stars--accent" aria-hidden="true">★★★★★</p>
+      <h2 class="h2 h2--center" id="TestiHeading">{{ section.settings.heading | newline_to_br }}</h2>
+      <p class="testi__sub">{{ section.settings.subheading }}</p>
+    </div>
+    <div class="testi__grid">
+      {%- for block in section.blocks -%}
+        <figure class="tcard" {{ block.shopify_attributes }}>
+          <p class="stars" aria-hidden="true">★★★★★</p>
+          <blockquote>"{{ block.settings.quote }}"</blockquote>
+          <figcaption>
+            <div><strong>{{ block.settings.name }}</strong><span>{{ block.settings.city }} • Verified Buyer</span></div>
+            <span class="mono">{{ block.settings.sku }}</span>
+          </figcaption>
+        </figure>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Testimonials",
+  "settings": [
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Loved by 25,000+ fashion enthusiasts across India" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Real feedback from urban creators, architects, and everyday commuters." }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "limit": 3,
+      "settings": [
+        { "type": "textarea", "id": "quote", "label": "Quote", "default": "The 240 GSM weight on the Oversized T-Shirt is genuinely rare at this price point." },
+        { "type": "text", "id": "name", "label": "Name", "default": "Rohan Mehta" },
+        { "type": "text", "id": "city", "label": "City", "default": "Mumbai" },
+        { "type": "text", "id": "sku", "label": "SKU", "default": "MTS002" }
+      ]
+    }
+  ]
+}
+{% endschema %}

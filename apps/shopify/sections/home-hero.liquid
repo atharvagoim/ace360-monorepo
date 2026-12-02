@@ -1,0 +1,58 @@
+<section class="hero" aria-label="Hero">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="pill"><i></i>{{ section.settings.pill }}</p>
+      <h1 class="hero__title">{{ section.settings.heading | newline_to_br }}</h1>
+      <p class="hero__text">{{ section.settings.text }}</p>
+      <div class="hero__cta">
+        {%- assign u1 = section.settings.btn1_url -%}{%- if u1 == blank -%}{%- assign u1 = routes.collections_url | append: '/men' -%}{%- endif -%}{%- assign u2 = section.settings.btn2_url -%}{%- if u2 == blank -%}{%- assign u2 = routes.collections_url | append: '/women' -%}{%- endif -%}
+        <a class="btn btn--black" href="{{ u1 }}">{{ section.settings.btn1 }}</a>
+        <a class="btn btn--outline" href="{{ u2 }}">{{ section.settings.btn2 }}</a>
+      </div>
+      <dl class="hero__stats">
+        {%- for block in section.blocks -%}
+          <div {{ block.shopify_attributes }}><dt>{{ block.settings.value }}</dt><dd>{{ block.settings.label }}</dd></div>
+        {%- endfor -%}
+      </dl>
+    </div>
+    <div class="hero__media">
+      <figure class="hframe hframe--a">
+        {%- if section.settings.image_1 != blank -%}<img src="{{ section.settings.image_1 | image_url: width: 700 }}" alt="" width="278" height="369">{%- else -%}<img src="{{ 'hero-men.jpg' | asset_url }}" alt="" width="278" height="369">{%- endif -%}
+        <figcaption class="label">{{ section.settings.label_1 }}</figcaption>
+      </figure>
+      <figure class="hframe hframe--b">
+        {%- if section.settings.image_2 != blank -%}<img src="{{ section.settings.image_2 | image_url: width: 700 }}" alt="" width="248" height="369">{%- else -%}<img src="{{ 'hero-women.jpg' | asset_url }}" alt="" width="248" height="369">{%- endif -%}
+        <figcaption class="label">{{ section.settings.label_2 }}</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    { "type": "text", "id": "pill", "label": "Pill", "default": "SPRING / SUMMER 2024 DROP" },
+    { "type": "textarea", "id": "heading", "label": "Heading (one line per row)", "default": "EFFORTLESS\nEVERYDAY\nSTYLE." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Premium casuals engineered for daily wear and relaxed comfort. Thoughtful cuts, tailored in breathable 100% Indian cotton." },
+    { "type": "text", "id": "btn1", "label": "Button 1", "default": "SHOP MEN" },
+    { "type": "url", "id": "btn1_url", "label": "Button 1 link" },
+    { "type": "text", "id": "btn2", "label": "Button 2", "default": "SHOP WOMEN" },
+    { "type": "url", "id": "btn2_url", "label": "Button 2 link" },
+    { "type": "image_picker", "id": "image_1", "label": "Image 1" },
+    { "type": "text", "id": "label_1", "label": "Image 1 label", "default": "MEN'S FIT 01" },
+    { "type": "image_picker", "id": "image_2", "label": "Image 2" },
+    { "type": "text", "id": "label_2", "label": "Image 2 label", "default": "WOMEN'S FIT 04" }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "limit": 3,
+      "settings": [
+        { "type": "text", "id": "value", "label": "Value", "default": "240 GSM" },
+        { "type": "text", "id": "label", "label": "Label", "default": "Heavy Cotton" }
+      ]
+    }
+  ]
+}
+{% endschema %}

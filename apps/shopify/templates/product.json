@@ -1,0 +1,203 @@
+{
+  "sections": {
+    "main": {
+      "type": "product-main",
+      "blocks": {
+        "u1": {
+          "type": "usp",
+          "settings": {
+            "icon": "check-circle",
+            "title": "100% Combed Cotton",
+            "text": "240 GSM heavy structure"
+          }
+        },
+        "u2": {
+          "type": "usp",
+          "settings": {
+            "icon": "drop",
+            "title": "Pre-Shrunk & Washed",
+            "text": "Bio-treated for zero pill"
+          }
+        },
+        "u3": {
+          "type": "usp",
+          "settings": {
+            "icon": "return",
+            "title": "15-Day Free Returns",
+            "text": "Hassle-free doorstep pickup"
+          }
+        },
+        "u4": {
+          "type": "usp",
+          "settings": {
+            "icon": "cod",
+            "title": "COD Available",
+            "text": "Pan-India express delivery"
+          }
+        },
+        "a1": {
+          "type": "accordion",
+          "settings": {
+            "title": "Product Details & Craftsmanship",
+            "use_description": true,
+            "content": "<p>Cut from 240 GSM heavyweight combed cotton with a ribbed collar that holds its shape, drop shoulders and reinforced seam bar-tacks. Bio-washed and pre-shrunk for a soft hand-feel from the first wear.</p>"
+          }
+        },
+        "a2": {
+          "type": "accordion",
+          "settings": {
+            "title": "Size & Fit Specification",
+            "use_description": false,
+            "content": "<p>Relaxed fit, true to size. Model is 6'1\" wearing size M. If you prefer a closer fit, size down one.</p>"
+          }
+        },
+        "a3": {
+          "type": "accordion",
+          "settings": {
+            "title": "Wash & Care Instructions",
+            "use_description": false,
+            "content": "<p>Machine wash cold with similar colours. Do not bleach. Tumble dry low or line dry. Warm iron inside out if needed.</p>"
+          }
+        },
+        "a4": {
+          "type": "accordion",
+          "settings": {
+            "title": "Shipping & Easy Returns",
+            "use_description": false,
+            "content": "<p>Free standard shipping across India on orders over ₹999. Delivery in 2-4 business days. Free 15-day returns with doorstep pickup.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "a1",
+        "a2",
+        "a3",
+        "a4"
+      ],
+      "settings": {}
+    },
+    "look": {
+      "type": "product-look",
+      "blocks": {
+        "b1": {
+          "type": "item",
+          "settings": {
+            "product": "mens-slim-fit-jeans",
+            "size_label": "Size: 32"
+          }
+        },
+        "b2": {
+          "type": "item",
+          "settings": {
+            "product": "mens-casual-checked-shirt",
+            "size_label": "Size: M"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2"
+      ],
+      "settings": {}
+    },
+    "reviews": {
+      "type": "product-reviews",
+      "blocks": {
+        "b1": {
+          "type": "review",
+          "settings": {
+            "age": "3 days ago",
+            "title": "Exceptional 240 GSM weight",
+            "text": "Finally an Indian brand delivering true heavyweight cotton without looking boxy or stiff. The ribbed collar stays perfectly tight after 4 washes. Wore it all weekend around Bandra.",
+            "name": "Rohan Mehta",
+            "city": "Mumbai",
+            "size": "L"
+          }
+        },
+        "b2": {
+          "type": "review",
+          "settings": {
+            "age": "1 week ago",
+            "title": "Perfect tailored drape",
+            "text": "The fit at 6'0 in size M is pure precision. Fabric feels like something you'd get from a Japanese concept store at triple this price point. Clean neckline and no shrinkage.",
+            "name": "Arjun Nair",
+            "city": "Bengaluru",
+            "size": "M"
+          }
+        },
+        "b3": {
+          "type": "review",
+          "settings": {
+            "age": "2 weeks ago",
+            "title": "Zero sagging collar guaranteed",
+            "text": "Ordered all three colors after testing this black one. The bio-wash treatment is noticeable right out of the box. Delivery to Delhi took under 48 hours.",
+            "name": "Vikramaditya S.",
+            "city": "New Delhi",
+            "size": "XL"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "settings": {}
+    },
+    "related": {
+      "type": "product-related",
+      "blocks": {
+        "b1": {
+          "type": "product",
+          "settings": {
+            "product": "mens-oversized-t-shirt",
+            "badge": "NEW DROP",
+            "badge_style": "dark"
+          }
+        },
+        "b2": {
+          "type": "product",
+          "settings": {
+            "product": "mens-relaxed-fit-jeans",
+            "badge": "BEST SELLER",
+            "badge_style": "light"
+          }
+        },
+        "b3": {
+          "type": "product",
+          "settings": {
+            "product": "mens-solid-casual-shirt",
+            "hide_badge": true
+          }
+        },
+        "b4": {
+          "type": "product",
+          "settings": {
+            "product": "womens-essential-t-shirt",
+            "badge": "ARCHIVE SALE",
+            "badge_style": "accent"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "settings": {
+        "link_url": "/collections/men"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "look",
+    "reviews",
+    "related"
+  ]
+}

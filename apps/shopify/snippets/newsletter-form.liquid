@@ -1,0 +1,7 @@
+{%- form 'customer', id: 'FooterNewsletter', class: 'newsletter' -%}
+  <input type="hidden" name="contact[tags]" value="newsletter">
+  <label class="visually-hidden" for="NewsletterEmail">Email address</label>
+  <input id="NewsletterEmail" type="email" name="contact[email]" placeholder="{{ placeholder | default: 'Enter email address' }}" required autocomplete="email" value="{{ form.email }}">
+  <button type="submit">{{ button | default: 'Join' }}</button>
+  {%- if form.posted_successfully? -%}<p class="newsletter__msg">Thanks for subscribing.</p>{%- endif -%}
+{%- endform -%}

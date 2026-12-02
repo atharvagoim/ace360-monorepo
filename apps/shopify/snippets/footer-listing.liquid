@@ -1,0 +1,45 @@
+<div class="footer footer--listing">
+  <div class="wrap">
+    <div class="footer__grid footer__grid--listing">
+      <div class="footer__brand">
+        <a class="logo logo--lg" href="{{ routes.root_url }}">{{ settings.brand_name }}</a>
+        <p>Elevated streetwear essentials crafted for the modern Indian landscape. Pure materials, uncompromised geometry, and quiet luxury.</p>
+        <h4 class="footer__label">Subscribe to drops &amp; private access</h4>
+        {% render 'newsletter-form', placeholder: 'Enter email address', button: 'Join' %}
+      </div>
+      <div>
+        <h4 class="footer__head">Policies</h4>
+        <ul>
+          <li><a href="{{ shop.shipping_policy.url | default: '/policies/shipping-policy' }}">Shipping Policy</a></li>
+          <li><a href="{{ shop.refund_policy.url | default: '/policies/refund-policy' }}">Return Policy</a></li>
+          <li><a href="{{ shop.terms_of_service.url | default: '/policies/terms-of-service' }}">Terms &amp; Conditions</a></li>
+          <li><a href="{{ shop.privacy_policy.url | default: '/policies/privacy-policy' }}">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer__head">Assistance</h4>
+        <ul>
+          <li><a href="{{ routes.root_url }}pages/contact">Customer Care</a></li>
+          <li><a href="{{ routes.root_url }}pages/size-guide">Size Guide &amp; Fit Matrix</a></li>
+          <li><a href="{{ routes.root_url }}pages/track-order">Track Shipment</a></li>
+          <li><a href="{{ routes.root_url }}pages/contact">Contact Concierge</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer__head">Flagships</h4>
+        <ul class="footer__addr">
+          <li>Indiranagar, Bengaluru</li>
+          <li>Kala Ghoda, Mumbai</li>
+          <li>Mehrauli, New Delhi</li>
+        </ul>
+        <p class="footer__phone">{% render 'icon', name: 'phone', size: 14 %}<span>+91 (080) 4120 8890</span></p>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>{{ settings.copyright_text }}</p>
+      <ul class="chips mono">
+        <li>UPI</li><li>VISA</li><li>MASTERCARD</li><li>NETBANKING</li><li>CASH ON DELIVERY</li>
+      </ul>
+    </div>
+  </div>
+</div>

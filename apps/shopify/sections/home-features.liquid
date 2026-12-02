@@ -1,0 +1,31 @@
+<section class="featstrip" aria-label="Brand promises">
+  <div class="wrap featstrip__grid">
+    {%- for block in section.blocks -%}
+      <div class="fs" {{ block.shopify_attributes }}>
+        <span class="fs__icon">{% render 'icon', name: block.settings.icon, size: 20 %}</span>
+        <h3>{{ block.settings.title }}</h3>
+        <p>{{ block.settings.text }}</p>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Brand promises",
+  "blocks": [
+    {
+      "type": "promise",
+      "name": "Promise",
+      "limit": 4,
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "hanger", "options": [
+          { "value": "hanger", "label": "Hanger" }, { "value": "truck", "label": "Truck" }, { "value": "return", "label": "Return" },
+          { "value": "leaf", "label": "Leaf" }, { "value": "roll", "label": "Fabric roll" }, { "value": "ruler", "label": "Ruler" }
+        ] },
+        { "type": "text", "id": "title", "label": "Title", "default": "100% Combed Cotton" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "Long-staple fibers, ring-spun for enduring softness and zero pilling." }
+      ]
+    }
+  ]
+}
+{% endschema %}

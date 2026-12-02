@@ -1,0 +1,243 @@
+{
+  "sections": {
+    "hero": {
+      "type": "home-hero",
+      "blocks": {
+        "b1": {
+          "type": "stat",
+          "settings": {
+            "value": "240 GSM",
+            "label": "Heavy Cotton"
+          }
+        },
+        "b2": {
+          "type": "stat",
+          "settings": {
+            "value": "Pre-Shrunk",
+            "label": "Zero Sagging"
+          }
+        },
+        "b3": {
+          "type": "stat",
+          "settings": {
+            "value": "₹999+",
+            "label": "Free Delivery"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "settings": {}
+    },
+    "collections": {
+      "type": "home-collections",
+      "blocks": {
+        "b1": {
+          "type": "collection",
+          "settings": {
+            "link": "/collections/men",
+            "kicker": "T-SHIRTS • JEANS • SHIRTS",
+            "title": "Men's Collection",
+            "cta": "Explore Catalog"
+          }
+        },
+        "b2": {
+          "type": "collection",
+          "settings": {
+            "link": "/collections/women",
+            "kicker": "T-SHIRTS • JEANS • SHIRTS",
+            "title": "Women's Collection",
+            "cta": "Explore Catalog"
+          }
+        },
+        "b3": {
+          "type": "collection",
+          "settings": {
+            "link": "/collections/new-arrivals",
+            "badge": "FRESH DROP",
+            "badge_style": "accent",
+            "kicker": "SUMMER RELEASES",
+            "title": "New Arrivals",
+            "cta": "Shop Drop"
+          }
+        },
+        "b4": {
+          "type": "collection",
+          "settings": {
+            "link": "/collections/best-sellers",
+            "badge": "COMMUNITY FAVORITES",
+            "badge_style": "light",
+            "kicker": "PROVEN FITS",
+            "title": "Best Sellers",
+            "cta": "View All"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "settings": {}
+    },
+    "featured": {
+      "type": "home-featured",
+      "blocks": {
+        "b1": {
+          "type": "product",
+          "settings": {
+            "product": "mens-classic-cotton-t-shirt",
+            "category": "Men's Casual",
+            "badge": "BEST SELLER",
+            "badge_style": "dark"
+          }
+        },
+        "b2": {
+          "type": "product",
+          "settings": {
+            "product": "womens-essential-t-shirt",
+            "category": "Women's Basics",
+            "badge": "POPULAR",
+            "badge_style": "dark"
+          }
+        },
+        "b3": {
+          "type": "product",
+          "settings": {
+            "product": "mens-oversized-t-shirt",
+            "category": "Men's Streetwear",
+            "badge": "TRENDING",
+            "badge_style": "dark"
+          }
+        },
+        "b4": {
+          "type": "product",
+          "settings": {
+            "product": "womens-high-waist-jeans",
+            "category": "Women's Denim",
+            "badge": "MUST HAVE",
+            "badge_style": "dark"
+          }
+        },
+        "b5": {
+          "type": "product",
+          "settings": {
+            "product": "mens-slim-fit-jeans",
+            "category": "Men's Denim",
+            "hide_badge": true
+          }
+        },
+        "b6": {
+          "type": "product",
+          "settings": {
+            "product": "womens-striped-casual-shirt",
+            "category": "Women's Shirts",
+            "hide_badge": true
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6"
+      ],
+      "settings": {}
+    },
+    "promises": {
+      "type": "home-features",
+      "blocks": {
+        "b1": {
+          "type": "promise",
+          "settings": {
+            "icon": "hanger",
+            "title": "100% Combed Cotton",
+            "text": "Long-staple fibers, ring-spun for enduring softness and zero pilling."
+          }
+        },
+        "b2": {
+          "type": "promise",
+          "settings": {
+            "icon": "truck",
+            "title": "Express Delivery",
+            "text": "Speedy shipping across 19,000+ pin codes in India within 2-4 business days."
+          }
+        },
+        "b3": {
+          "type": "promise",
+          "settings": {
+            "icon": "return",
+            "title": "15-Day Exchange",
+            "text": "Doorstep pickup and instant exchange or refund. Zero hassle guarantee."
+          }
+        },
+        "b4": {
+          "type": "promise",
+          "settings": {
+            "icon": "leaf",
+            "title": "Ethically Crafted",
+            "text": "Manufactured in fair-wage artisan workshops in Tiruppur & Bengaluru."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "settings": {}
+    },
+    "testimonials": {
+      "type": "home-testimonials",
+      "blocks": {
+        "b1": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "The 240 GSM weight on the Oversized T-Shirt is genuinely rare at this price point. Clean neckline that doesn't fray after 10 washes.",
+            "name": "Rohan Mehta",
+            "city": "Mumbai",
+            "sku": "MTS002"
+          }
+        },
+        "b2": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Finally found jeans that fit Indian hip-to-waist proportions without gaping at the back. Delivered to Bangalore in under 48 hours.",
+            "name": "Ananya Iyer",
+            "city": "Bengaluru",
+            "sku": "WJN001"
+          }
+        },
+        "b3": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Understated luxury is the right descriptor. No loud logos, just architectural silhouettes and premium cotton feel. Highly recommended.",
+            "name": "Kabir Sen",
+            "city": "New Delhi",
+            "sku": "MTS001"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "collections",
+    "featured",
+    "promises",
+    "testimonials"
+  ]
+}

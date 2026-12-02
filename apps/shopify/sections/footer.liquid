@@ -1,0 +1,10 @@
+<footer role="contentinfo">
+  {%- case template.name -%}
+    {%- when 'index' -%}{% render 'footer-home' %}
+    {%- when 'product' -%}{% render 'footer-product' %}
+    {%- else -%}{% render 'footer-listing' %}
+  {%- endcase -%}
+</footer>
+{% schema %}
+{ "name": "Footer", "settings": [] }
+{% endschema %}

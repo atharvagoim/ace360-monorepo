@@ -1,0 +1,51 @@
+<div class="footer footer--product">
+  <div class="wrap">
+    <div class="footer__grid footer__grid--product">
+      <div class="footer__brand">
+        <a class="logo logo--lg" href="{{ routes.root_url }}">{{ settings.brand_name }}</a>
+        <p>Elevated everyday essentials and contemporary streetwear engineered for functional minimalism. Designed in Mumbai, curated for the modern wardrobe.</p>
+        <h4 class="footer__label">Subscribe to drops &amp; editorial</h4>
+        {% render 'newsletter-form', placeholder: 'Enter your email address', button: 'JOIN' %}
+      </div>
+      <div>
+        <h4 class="footer__head">Customer Care</h4>
+        <ul>
+          <li><a href="{{ shop.shipping_policy.url | default: '/policies/shipping-policy' }}">Shipping Policy</a></li>
+          <li><a href="{{ shop.refund_policy.url | default: '/policies/refund-policy' }}">Return Policy</a></li>
+          <li><a href="{{ routes.root_url }}pages/track-order">Track Shipment</a></li>
+          <li><a href="{{ shop.terms_of_service.url | default: '/policies/terms-of-service' }}">Terms &amp; Conditions</a></li>
+          <li><a href="{{ shop.privacy_policy.url | default: '/policies/privacy-policy' }}">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer__head">Collections</h4>
+        <ul>
+          <li><a href="{{ routes.collections_url }}/mens-essentials">Men's Essentials</a></li>
+          <li><a href="{{ routes.collections_url }}/heavyweight-tees">Heavyweight Tees</a></li>
+          <li><a href="{{ routes.collections_url }}/relaxed-denim">Relaxed Denim</a></li>
+          <li><a href="{{ routes.collections_url }}/womens-oversized">Women's Oversized</a></li>
+          <li><a href="{{ routes.collections_url }}/archive-vault">Archive Vault</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer__head">Flagship Boutiques</h4>
+        <p class="footer__boutique"><strong>Mumbai:</strong> Kala Ghoda Arts Precint, Fort, Mumbai 400001</p>
+        <p class="footer__boutique"><strong>Bengaluru:</strong> 12th Main, Indiranagar, Bengaluru 560038</p>
+        <h4 class="footer__head footer__head--sub">Payment Safeguards</h4>
+        <ul class="chips chips--wrap mono">
+          <li>UPI / GPAY</li><li>VISA / MASTERCARD</li><li>NET BANKING</li><li>COD PAN-INDIA</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>{{ settings.copyright_text }}</p>
+      <ul class="footer__links">
+        <li><a href="{{ shop.shipping_policy.url | default: '/policies/shipping-policy' }}">Shipping Policy</a></li>
+        <li><a href="{{ shop.refund_policy.url | default: '/policies/refund-policy' }}">Return Policy</a></li>
+        <li><a href="{{ shop.terms_of_service.url | default: '/policies/terms-of-service' }}">Terms &amp; Conditions</a></li>
+        <li><a href="{{ routes.root_url }}pages/contact">Customer Care</a></li>
+        <li><a href="{{ shop.privacy_policy.url | default: '/policies/privacy-policy' }}">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+</div>

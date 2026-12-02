@@ -1,0 +1,10 @@
+<div class="wrap page-pad authbox">
+  <h1 class="h1">Activate account</h1>
+  {%- form 'activate_customer_password', class: 'authform' -%}
+    {{ form.errors | default_errors }}
+    <label>Password<input type="password" name="customer[password]" required></label>
+    <label>Confirm password<input type="password" name="customer[password_confirmation]" required></label>
+    <button class="btn btn--black btn--block" type="submit" name="activate">ACTIVATE</button>
+    <button class="btn btn--outline btn--block" type="submit" name="decline">DECLINE INVITE</button>
+  {%- endform -%}
+</div>

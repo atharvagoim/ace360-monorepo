@@ -1,0 +1,205 @@
+{%- liquid
+  assign use_override = false
+  if section.settings.override_handle == blank or section.settings.override_handle == collection.handle
+    assign use_override = true
+  endif
+  assign heading = collection.title
+  assign crumb = collection.title
+  assign intro = collection.description | strip_html | strip
+  if use_override
+    if section.settings.heading != blank
+      assign heading = section.settings.heading
+    endif
+    if section.settings.crumb != blank
+      assign crumb = section.settings.crumb
+    endif
+    if intro == blank
+      assign intro = section.settings.description
+    endif
+  endif
+  assign n_tees = 0
+  assign n_jeans = 0
+  assign n_shirts = 0
+  for p in collection.products
+    if p.tags contains 'cat:t-shirts'
+      assign n_tees = n_tees | plus: 1
+    elsif p.tags contains 'cat:jeans'
+      assign n_jeans = n_jeans | plus: 1
+    elsif p.tags contains 'cat:shirts'
+      assign n_shirts = n_shirts | plus: 1
+    endif
+  endfor
+  assign total = collection.all_products_count
+-%}
+<div class="wrap collection" data-collection data-page-size="{{ section.settings.page_size }}" data-total="{{ total }}">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="{{ routes.root_url }}">Home</a><span>/</span><a href="{{ collection.url }}">{{ crumb }}</a><span>/</span><strong>All Products</strong>
+  </nav>
+
+  <div class="collection__head">
+    <div>
+      <h1 class="h1">{{ heading }}</h1>
+      {%- if intro != blank -%}<p class="lede">{{ intro }}</p>{%- endif -%}
+    </div>
+    <p class="collection__count"><strong>{{ total }}</strong> Essential Silhouettes Available</p>
+  </div>
+
+  <div class="tabs" role="tablist" data-tabs>
+    <button type="button" class="tab is-active" data-tab="all">All ({{ total }})</button>
+    <button type="button" class="tab" data-tab="t-shirts">T-Shirts ({{ n_tees }})</button>
+    <button type="button" class="tab" data-tab="jeans">Jeans ({{ n_jeans }})</button>
+    <button type="button" class="tab" data-tab="shirts">Shirts ({{ n_shirts }})</button>
+    <button type="button" class="tab" data-tab="new">New Arrivals</button>
+    <button type="button" class="tab" data-tab="best">Best Sellers</button>
+  </div>
+
+  <div class="filterbar">
+    <div class="filterbar__chips" data-chips>
+      <span class="filterbar__label">Filters:</span>
+      <button type="button" class="chip" data-chip="gender:men">Men <span aria-hidden="true">×</span></button>
+      <button type="button" class="chip" data-chip="instock">In Stock <span aria-hidden="true">×</span></button>
+      <button type="button" class="filterbar__clear" data-clear-all>Clear All</button>
+    </div>
+    <label class="sort">
+      <span>Sort by:</span>
+      <span class="select">
+        <select data-sort aria-label="Sort by">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="newest">Newest</option>
+          <option value="title-asc">Name: A–Z</option>
+        </select>
+        {% render 'icon', name: 'chevron-down', size: 14 %}
+      </span>
+    </label>
+  </div>
+
+  <div class="collection__layout">
+    <aside class="sidebar" aria-label="Filters" data-filters>
+      <div class="sidebar__box">
+        <details class="fgroup" open>
+          <summary>Categories {% render 'icon', name: 'chevron-up', size: 14 %}</summary>
+          <label class="check"><input type="checkbox" data-f="cat" value="t-shirts" checked><span class="check__box"></span><span class="check__label">T-Shirts</span><span class="check__n">({{ n_tees }})</span></label>
+          <label class="check"><input type="checkbox" data-f="cat" value="jeans" checked><span class="check__box"></span><span class="check__label">Jeans</span><span class="check__n">({{ n_jeans }})</span></label>
+          <label class="check"><input type="checkbox" data-f="cat" value="shirts" checked><span class="check__box"></span><span class="check__label">Shirts</span><span class="check__n">({{ n_shirts }})</span></label>
+        </details>
+        <details class="fgroup" open>
+          <summary>Price (INR) {% render 'icon', name: 'chevron-up', size: 14 %}</summary>
+          <label class="radio"><input type="radio" name="price" data-f="price" value="0-799"><span class="radio__dot"></span><span>Under ₹799</span></label>
+          <label class="radio"><input type="radio" name="price" data-f="price" value="800-1299" checked><span class="radio__dot"></span><span>₹800 - ₹1,299</span></label>
+          <label class="radio"><input type="radio" name="price" data-f="price" value="1300-1700"><span class="radio__dot"></span><span>₹1,300 - ₹1,700</span></label>
+        </details>
+        <details class="fgroup" open>
+          <summary>Top Sizes {% render 'icon', name: 'chevron-up', size: 14 %}</summary>
+          <div class="sizegrid">
+            {%- assign top_sizes = 'XS,S,M,L,XL,XXL' | split: ',' -%}
+            {%- for s in top_sizes -%}
+              <button type="button" class="sizebtn{% if s == 'M' or s == 'L' %} is-on{% endif %}" data-f="size" data-value="{{ s | downcase }}" aria-pressed="{% if s == 'M' or s == 'L' %}true{% else %}false{% endif %}">{{ s }}</button>
+            {%- endfor -%}
+          </div>
+        </details>
+        <details class="fgroup" open>
+          <summary>Waist Sizes {% render 'icon', name: 'chevron-up', size: 14 %}</summary>
+          <div class="sizegrid sizegrid--4">
+            {%- assign waists = '30,32,34,36' | split: ',' -%}
+            {%- for s in waists -%}
+              <button type="button" class="sizebtn{% if s == '32' %} is-on{% endif %}" data-f="size" data-value="{{ s }}" aria-pressed="{% if s == '32' %}true{% else %}false{% endif %}">{{ s }}</button>
+            {%- endfor -%}
+          </div>
+        </details>
+        <details class="fgroup" open>
+          <summary>Color {% render 'icon', name: 'chevron-up', size: 14 %}</summary>
+          <div class="swatches">
+            {%- assign sw = 'black|#000000,white|#FFFFFF,navy|#111B3A,beige|#E4DCC6,olive|#556B2F,light blue|#8CC8EA,dark denim|#1F3A68' | split: ',' -%}
+            {%- for item in sw -%}
+              {%- assign kv = item | split: '|' -%}
+              <button type="button" class="swatch{% if kv[0] == 'black' %} is-on{% endif %}" data-f="color" data-value="{{ kv[0] }}" aria-label="{{ kv[0] | capitalize }}" aria-pressed="{% if kv[0] == 'black' %}true{% else %}false{% endif %}" style="--sw:{{ kv[1] }}"></button>
+            {%- endfor -%}
+          </div>
+        </details>
+        <details class="fgroup" open>
+          <summary>Fabric &amp; GSM {% render 'icon', name: 'chevron-up', size: 14 %}</summary>
+          <label class="check"><input type="checkbox" data-f="fabric" value="100% combed cotton" checked><span class="check__box"></span><span class="check__label">100% Combed Cotton</span></label>
+          <label class="check"><input type="checkbox" data-f="fabric" value="heavyweight 240 gsm"><span class="check__box"></span><span class="check__label">Heavyweight 240 GSM</span></label>
+          <label class="check"><input type="checkbox" data-f="fabric" value="stretch denim (12.5 oz)"><span class="check__box"></span><span class="check__label">Stretch Denim (12.5 oz)</span></label>
+        </details>
+        <div class="fgroup fgroup--toggles">
+          <label class="check check--right"><span class="check__label">In Stock Only</span><input type="checkbox" data-f="instock" checked><span class="check__box"></span></label>
+          <label class="check check--right"><span class="check__label">On Sale Items</span><input type="checkbox" data-f="onsale"><span class="check__box"></span></label>
+        </div>
+      </div>
+
+      <div class="promo">
+        <p class="promo__eyebrow">{{ section.settings.promo_eyebrow }}</p>
+        <h3 class="promo__title">{{ section.settings.promo_title }}</h3>
+        <p class="promo__text">{{ section.settings.promo_text }}</p>
+      </div>
+    </aside>
+
+    <div class="collection__main">
+      {%- paginate collection.products by section.settings.fetch_limit -%}
+        <div class="pgrid" data-grid>
+          {%- for product in collection.products -%}
+            {% render 'product-card', product: product, index: forloop.index0 %}
+          {%- else -%}
+            <p class="empty">No products found in this collection.</p>
+          {%- endfor -%}
+        </div>
+        <p class="empty" data-empty hidden>No products match your filters.</p>
+        <div class="pager" data-pager>
+          <p class="pager__status">Showing <strong data-shown>{{ collection.products.size | at_most: section.settings.page_size }}</strong> of <strong data-total-count>{{ total }}</strong> Products</p>
+          <div class="pager__pages" data-pages></div>
+          <button type="button" class="pager__all" data-view-all>View All {{ total }} Products</button>
+        </div>
+        {%- if paginate.pages > 1 -%}
+          <noscript>{{ paginate | default_pagination }}</noscript>
+        {%- endif -%}
+      {%- endpaginate -%}
+    </div>
+  </div>
+
+  {%- if section.blocks.size > 0 -%}
+    <div class="strip">
+      {%- for block in section.blocks -%}
+        <div class="strip__item" {{ block.shopify_attributes }}>
+          {% render 'icon', name: block.settings.icon, size: 26 %}
+          <h4>{{ block.settings.title }}</h4>
+          <p>{{ block.settings.text }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</div>
+{% schema %}
+{
+  "name": "Collection",
+  "settings": [
+    { "type": "text", "id": "override_handle", "label": "Use the custom heading/description below only for this collection handle (blank = every collection)", "default": "men" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Men's Apparel & Essentials" },
+    { "type": "text", "id": "crumb", "label": "Breadcrumb label", "default": "Men" },
+    { "type": "textarea", "id": "description", "label": "Description (used if the collection has none)", "default": "Engineered for daily wear in breathable 100% Indian cotton and precision-cut denim. Designed with intentional structure and relaxed proportions." },
+    { "type": "range", "id": "page_size", "label": "Products per page", "min": 3, "max": 24, "step": 3, "default": 9 },
+    { "type": "range", "id": "fetch_limit", "label": "Products loaded (max 50)", "min": 12, "max": 50, "step": 2, "default": 50 },
+    { "type": "header", "content": "Sidebar promo" },
+    { "type": "text", "id": "promo_eyebrow", "label": "Eyebrow", "default": "CONCEPT DROP 04" },
+    { "type": "text", "id": "promo_title", "label": "Title", "default": "THE MONOCHROME EDIT" },
+    { "type": "textarea", "id": "promo_text", "label": "Text", "default": "Pre-washed ringspun Indian fabrics engineered for structural resilience in humid urban climates." }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "roll", "options": [
+          { "value": "roll", "label": "Fabric roll" }, { "value": "ruler", "label": "Ruler" }, { "value": "truck", "label": "Truck" },
+          { "value": "return", "label": "Return" }, { "value": "leaf", "label": "Leaf" }, { "value": "hanger", "label": "Hanger" }, { "value": "drop", "label": "Drop" }
+        ] },
+        { "type": "text", "id": "title", "label": "Title", "default": "100% COMBED COTTON" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "Selected long-staple Indian fiber processed with bio-wash finish for minimal shrinkage and zero color bleeding." }
+      ]
+    }
+  ],
+  "max_blocks": 3
+}
+{% endschema %}

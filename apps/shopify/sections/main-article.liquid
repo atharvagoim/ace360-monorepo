@@ -1,0 +1,10 @@
+<article class="wrap page-pad article">
+  <nav class="breadcrumb"><a href="{{ routes.root_url }}">Home</a><span>/</span><a href="{{ blog.url }}">{{ blog.title }}</a><span>/</span><strong>{{ article.title }}</strong></nav>
+  <h1 class="h1">{{ article.title }}</h1>
+  <p class="muted">{{ article.published_at | date: '%d %B %Y' }}{% if article.author %} · {{ article.author }}{% endif %}</p>
+  {%- if article.image -%}<img class="article__img" src="{{ article.image | image_url: width: 1200 }}" alt="{{ article.image.alt | escape }}" width="1200" height="800" loading="lazy">{%- endif -%}
+  <div class="rte rte--page">{{ article.content }}</div>
+</article>
+{% schema %}
+{ "name": "Article", "settings": [] }
+{% endschema %}

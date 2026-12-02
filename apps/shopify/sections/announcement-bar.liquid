@@ -1,0 +1,11 @@
+<div class="announcement" role="region" aria-label="Announcement">
+  <p>{{ section.settings.text | default: 'FREE STANDARD SHIPPING ACROSS INDIA ON ORDERS OVER ₹999 | FREE 15-DAY RETURNS' }}</p>
+</div>
+{% schema %}
+{
+  "name": "Announcement bar",
+  "settings": [
+    { "type": "text", "id": "text", "label": "Text", "default": "FREE STANDARD SHIPPING ACROSS INDIA ON ORDERS OVER ₹999 | FREE 15-DAY RETURNS" }
+  ]
+}
+{% endschema %}

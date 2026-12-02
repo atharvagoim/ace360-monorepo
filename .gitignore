@@ -1,0 +1,14 @@
+node_modules/
+.next/
+.vercel/
+.DS_Store
+*.log
+.env
+.env.local
+# Laravel
+apps/laravel/vendor/
+apps/laravel/.env
+apps/laravel/storage/logs/*.log
+# Flutter
+apps/flutter/build/
+apps/flutter/.dart_tool/

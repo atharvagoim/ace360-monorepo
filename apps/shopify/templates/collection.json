@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "main": {
+      "type": "collection-main",
+      "blocks": {
+        "f1": { "type": "feature", "settings": { "icon": "roll", "title": "100% COMBED COTTON", "text": "Selected long-staple Indian fiber processed with bio-wash finish for minimal shrinkage and zero color bleeding." } },
+        "f2": { "type": "feature", "settings": { "icon": "ruler", "title": "PRECISION TAILORING", "text": "Drop-shoulder engineering and reinforced seam bar-tacks built for sustained shape retention through 50+ wash cycles." } },
+        "f3": { "type": "feature", "settings": { "icon": "truck", "title": "EXPRESS PAN-INDIA", "text": "Same-day dispatch from our Mumbai hub. Standard delivery in 2-4 business days with contactless courier tracking." } }
+      },
+      "block_order": ["f1", "f2", "f3"],
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}

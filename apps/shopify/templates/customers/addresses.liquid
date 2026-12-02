@@ -1,0 +1,25 @@
+<div class="wrap page-pad">
+  <h1 class="h1">Addresses</h1>
+  <p><a href="{{ routes.account_url }}">← Back to account</a></p>
+  {%- for address in customer.addresses -%}
+    <div class="addr">
+      <p>{{ address | format_address }}</p>
+      <form method="post" action="{{ address.url }}" data-confirm><input type="hidden" name="_method" value="delete"><button class="btn btn--outline btn--sm" type="submit">Delete</button></form>
+    </div>
+  {%- else -%}
+    <p class="muted">No saved addresses.</p>
+  {%- endfor -%}
+  <h2 class="h3">Add a new address</h2>
+  {%- form 'customer_address', customer.new_address, class: 'authform' -%}
+    {{ form.errors | default_errors }}
+    <label>First name<input name="address[first_name]" value="{{ form.first_name }}"></label>
+    <label>Last name<input name="address[last_name]" value="{{ form.last_name }}"></label>
+    <label>Address<input name="address[address1]" value="{{ form.address1 }}"></label>
+    <label>City<input name="address[city]" value="{{ form.city }}"></label>
+    <label>PIN code<input name="address[zip]" value="{{ form.zip }}"></label>
+    <label>Country
+      <select name="address[country]">{{ all_country_option_tags }}</select>
+    </label>
+    <button class="btn btn--black btn--block" type="submit">SAVE ADDRESS</button>
+  {%- endform -%}
+</div>

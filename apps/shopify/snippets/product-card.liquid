@@ -1,0 +1,76 @@
+{%- comment -%} Collection / listing product card. Params: product, index {%- endcomment -%}
+{%- liquid
+  assign v1 = product.selected_or_first_available_variant
+  assign cat_key = ''
+  assign gender = ''
+  assign fabric = ''
+  for t in product.tags
+    if t contains 'cat:'
+      assign cat_key = t | remove: 'cat:' | strip | downcase
+    endif
+    if t contains 'fabric:'
+      assign fabric = t | remove: 'fabric:' | strip | downcase
+    endif
+    assign tl = t | downcase
+    if tl == 'men' or tl == 'women'
+      assign gender = tl
+    endif
+  endfor
+  assign sizes = ''
+  assign colors = ''
+  for option in product.options_with_values
+    assign oname = option.name | downcase
+    if oname == 'size' or oname == 'waist'
+      for v in option.values
+        assign sizes = sizes | append: v | downcase | append: '|'
+      endfor
+    endif
+    if oname == 'color' or oname == 'colour'
+      for v in option.values
+        assign colors = colors | append: v | downcase | append: '|'
+      endfor
+    endif
+  endfor
+  assign badge_label = ''
+  for t in product.tags
+    if t contains 'badge:'
+      assign bp = t | split: ':'
+      assign badge_label = bp[1] | downcase
+      break
+    endif
+  endfor
+  assign on_sale = false
+  if product.compare_at_price > product.price
+    assign on_sale = true
+  endif
+-%}
+<article class="pcard" data-pcard
+  data-index="{{ index }}"
+  data-title="{{ product.title | escape }}"
+  data-price="{{ product.price | divided_by: 100.0 }}"
+  data-category="{{ cat_key }}"
+  data-gender="{{ gender }}"
+  data-sizes="{{ sizes }}"
+  data-colors="{{ colors }}"
+  data-fabric="{{ fabric }}"
+  data-instock="{{ product.available }}"
+  data-onsale="{{ on_sale }}"
+  data-created="{{ product.created_at | date: '%s' }}"
+  data-badge="{{ badge_label }}">
+  <a class="pcard__media" href="{{ product.url }}" aria-label="{{ product.title | escape }}">
+    {% render 'product-image', product: product, ctx: 'card' %}
+  </a>
+  <div class="pcard__tags">{% render 'badge', product: product %}</div>
+  <button type="button" class="pcard__wish" data-wishlist-toggle="{{ product.handle }}" aria-label="Add to wishlist">{% render 'icon', name: 'heart', size: 16 %}</button>
+  <div class="pcard__info">
+    <div class="pcard__meta">
+      <span class="pcard__cat">{{ product.type | default: 'Apparel' | upcase }}</span>
+      {%- if v1.sku != blank -%}<span class="mono pcard__sku">SKU: {{ v1.sku }}</span>{%- endif -%}
+    </div>
+    <h3 class="pcard__title"><a href="{{ product.url }}">{{ product.title }}</a></h3>
+    <div class="pcard__foot">
+      <span class="pcard__price">{{ product.price | money_without_trailing_zeros }}</span>
+      {% render 'swatch-dots', product: product %}
+    </div>
+  </div>
+</article>

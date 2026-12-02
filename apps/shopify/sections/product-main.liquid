@@ -1,0 +1,205 @@
+{%- liquid
+  assign current = product.selected_or_first_available_variant
+  assign sku = product.variants.first.sku | upcase
+  assign on_sale = false
+  if current.compare_at_price > current.price
+    assign on_sale = true
+    assign saved = current.compare_at_price | minus: current.price
+    assign pct = saved | times: 100.0 | divided_by: current.compare_at_price | round
+  endif
+  assign use_fallback = false
+  if product.media.size == 0 and sku == 'MTS001'
+    assign use_fallback = true
+  endif
+  assign gsm_label = ''
+  for t in product.tags
+    if t contains 'spec:'
+      assign gsm_label = t | remove: 'spec:' | strip
+    endif
+  endfor
+-%}
+<div class="wrap pdp" data-product-section data-section-id="{{ section.id }}">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="{{ routes.root_url }}">Home</a><span>/</span>
+    {%- if collection -%}<a href="{{ collection.url }}">{{ collection.title }}</a>{%- else -%}<a href="{{ routes.collections_url }}/men">Men</a>{%- endif -%}
+    <span>/</span><a href="{{ routes.collections_url }}/{{ product.type | handleize }}">{{ product.type | default: 'Products' }}</a><span>/</span><strong>{{ product.title }}</strong>
+  </nav>
+
+  <div class="pdp__grid">
+    <div class="gallery">
+      <ul class="gallery__thumbs" data-thumbs>
+        {%- if product.media.size > 0 -%}
+          {%- for media in product.media limit: 6 -%}
+            <li><button type="button" class="gthumb{% if forloop.first %} is-active{% endif %}" data-full="{{ media | image_url: width: 1400 }}" aria-label="Image {{ forloop.index }}">
+              <img src="{{ media | image_url: width: 160 }}" alt="{{ media.alt | escape }}" width="80" height="96" loading="lazy">
+            </button></li>
+          {%- endfor -%}
+        {%- elsif use_fallback -%}
+          {%- for i in (1..4) -%}
+            {%- capture f -%}pdp-thumb-{{ i }}.jpg{%- endcapture -%}
+            <li><button type="button" class="gthumb{% if forloop.first %} is-active{% endif %}" data-full="{{ 'pdp-main.jpg' | asset_url }}" data-fallback-thumb="{{ f | asset_url }}" aria-label="Image {{ i }}">
+              <img src="{{ f | asset_url }}" alt="" width="80" height="96" loading="lazy">
+            </button></li>
+          {%- endfor -%}
+        {%- endif -%}
+      </ul>
+      <div class="gallery__main" data-zoom>
+        {%- if product.featured_media -%}
+          <img data-main-image src="{{ product.featured_media | image_url: width: 1400 }}" alt="{{ product.featured_media.alt | default: product.title | escape }}" width="{{ product.featured_media.width }}" height="{{ product.featured_media.height }}">
+        {%- elsif use_fallback -%}
+          <img data-main-image src="{{ 'pdp-main.jpg' | asset_url }}" alt="{{ product.title | escape }}" width="580" height="774">
+        {%- else -%}
+          <div data-main-image-wrap>{% render 'product-image', product: product, ctx: 'card', eager: true %}</div>
+        {%- endif -%}
+        <div class="gallery__badges">
+          {% render 'badge', product: product %}
+          {%- if gsm_label != blank -%}<span class="badge badge--dark">{{ gsm_label | upcase }}</span>{%- endif -%}
+        </div>
+        <button type="button" class="gallery__wish" data-wishlist-toggle="{{ product.handle }}" aria-label="Add to wishlist">{% render 'icon', name: 'heart', size: 18 %}</button>
+        <span class="gallery__hint">{% render 'icon', name: 'expand', size: 12 %} HOVER TO EXPAND</span>
+      </div>
+    </div>
+
+    <div class="pinfo">
+      <p class="pinfo__eyebrow">{{ product.vendor | default: shop.name | upcase }}</p>
+      <h1 class="pinfo__title">{{ product.title }}</h1>
+      <div class="pinfo__rating">
+        <span class="stars" aria-hidden="true">★★★★★</span>
+        <strong>{{ section.settings.rating }}</strong>
+        <i>·</i>
+        <a href="#reviews">{{ section.settings.review_count }} reviews</a>
+        <span class="mono pinfo__sku">SKU: <span data-sku>{{ current.sku }}</span></span>
+      </div>
+
+      <div class="pinfo__price" data-price-block>
+        <span class="price" data-price>{{ current.price | money_without_trailing_zeros }}</span>
+        <span class="mrp" data-mrp{% unless on_sale %} hidden{% endunless %}>MRP <s data-mrp-value>{{ current.compare_at_price | money_without_trailing_zeros }}</s></span>
+        <span class="save" data-save{% unless on_sale %} hidden{% endunless %}>SAVE <span data-save-amount>{{ saved | money_without_trailing_zeros }}</span> (<span data-save-pct>{{ pct }}</span>% OFF)</span>
+      </div>
+      <p class="pinfo__tax">{{ section.settings.tax_note }}</p>
+
+      {%- form 'product', product, class: 'pform', id: 'ProductForm', data-product-form: '' -%}
+        <input type="hidden" name="id" value="{{ current.id }}" data-variant-id>
+        {%- for option in product.options_with_values -%}
+          {%- assign oname = option.name | downcase -%}
+          {%- if oname == 'color' or oname == 'colour' -%}
+            <fieldset class="opt">
+              <legend><span>{{ option.name }}: <b data-selected-label="{{ option.position }}">{{ option.selected_value }}</b></span><em>{{ option.values.size }} SHADES</em></legend>
+              <div class="opt__swatches">
+                {%- for value in option.values -%}
+                  {%- capture hex -%}{% render 'color-hex', name: value %}{%- endcapture -%}
+                  <label class="osw">
+                    <input type="radio" name="options[{{ option.name | escape }}]" value="{{ value | escape }}" data-option-position="{{ option.position }}"{% if option.selected_value == value %} checked{% endif %}>
+                    <span class="osw__chip{% if hex == '#FFFFFF' %} osw__chip--light{% endif %}" style="background:{{ hex | strip }}" title="{{ value | escape }}"></span>
+                    <span class="visually-hidden">{{ value }}</span>
+                  </label>
+                {%- endfor -%}
+              </div>
+            </fieldset>
+          {%- else -%}
+            <fieldset class="opt">
+              <legend><span>{% if oname == 'size' %}Select Size{% else %}{{ option.name }}{% endif %}</span>
+                {%- if oname == 'size' -%}<a class="sizeguide" href="{{ section.settings.size_guide_url | default: '/pages/size-guide' }}">{% render 'icon', name: 'ruler', size: 14 %} Size Chart &amp; Fit Guide</a>{%- endif -%}
+              </legend>
+              <div class="opt__sizes">
+                {%- for value in option.values -%}
+                  <label class="osz">
+                    <input type="radio" name="options[{{ option.name | escape }}]" value="{{ value | escape }}" data-option-position="{{ option.position }}"{% if option.selected_value == value %} checked{% endif %}>
+                    <span>{{ value }}</span>
+                  </label>
+                {%- endfor -%}
+              </div>
+            </fieldset>
+          {%- endif -%}
+        {%- endfor -%}
+        {%- if section.settings.model_note != blank -%}
+          <p class="pinfo__model">{% render 'icon', name: 'check-circle', size: 14 %} {{ section.settings.model_note }}</p>
+        {%- endif -%}
+
+        <div class="buyrow">
+          <div class="qty" data-qty>
+            <button type="button" data-qty-minus aria-label="Decrease quantity">{% render 'icon', name: 'minus', size: 14 %}</button>
+            <input type="number" name="quantity" value="1" min="1" aria-label="Quantity" data-qty-input>
+            <button type="button" data-qty-plus aria-label="Increase quantity">{% render 'icon', name: 'plus', size: 14 %}</button>
+          </div>
+          <button type="submit" class="btn btn--black btn--add" data-add-to-bag{% unless current.available %} disabled{% endunless %}>
+            {% render 'icon', name: 'bag', size: 16 %}<span data-add-label>{% if current.available %}ADD TO BAG{% else %}SOLD OUT{% endif %}</span>
+          </button>
+          <button type="button" class="wishbtn" data-wishlist-toggle="{{ product.handle }}" aria-label="Add to wishlist">{% render 'icon', name: 'heart', size: 18 %}</button>
+        </div>
+        <button type="button" class="btn btn--outline btn--block" data-buy-now{% unless current.available %} disabled{% endunless %}>BUY NOW — INSTANT CHECKOUT</button>
+        <p class="form-msg" data-form-msg role="status" hidden></p>
+      {%- endform -%}
+
+      <div class="delivery">
+        <h4>DELIVERY &amp; AVAILABILITY</h4>
+        <form class="delivery__form" data-pincode-form>
+          <input type="text" inputmode="numeric" maxlength="6" placeholder="Enter Delivery Pincode" aria-label="Delivery pincode" data-pincode>
+          <button type="submit">CHECK</button>
+        </form>
+        <p class="delivery__note" data-delivery-note>{% render 'icon', name: 'truck', size: 14 %} <span>Delivery by {{ 'now' | date: '%s' | plus: 259200 | date: '%A' }}, 2-4 business days | Cash on Delivery available</span></p>
+      </div>
+
+      <div class="usps">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'usp' -%}
+            <div class="usp" {{ block.shopify_attributes }}>
+              {% render 'icon', name: block.settings.icon, size: 14 %}
+              <div><strong>{{ block.settings.title }}</strong><span>{{ block.settings.text }}</span></div>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      <div class="accordions">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'accordion' -%}
+            <details class="acc" {{ block.shopify_attributes }}>
+              <summary>{{ block.settings.title }} {% render 'icon', name: 'chevron-down', size: 14 %}</summary>
+              <div class="acc__body rte">
+                {%- if block.settings.use_description and product.description != blank -%}{{ product.description }}{%- else -%}{{ block.settings.content }}{%- endif -%}
+              </div>
+            </details>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+  <script type="application/json" data-product-json>{{ product | json }}</script>
+  <script type="application/json" data-money-format>{{ shop.money_format | json }}</script>
+</div>
+{% schema %}
+{
+  "name": "Product",
+  "settings": [
+    { "type": "text", "id": "rating", "label": "Rating", "default": "4.8" },
+    { "type": "text", "id": "review_count", "label": "Review count", "default": "184" },
+    { "type": "text", "id": "tax_note", "label": "Tax note", "default": "Inclusive of all taxes. Free 15-day return guarantee." },
+    { "type": "text", "id": "model_note", "label": "Model note", "default": "Model is 6'1\" wearing size M — True to size relaxed fit" },
+    { "type": "url", "id": "size_guide_url", "label": "Size guide link" }
+  ],
+  "blocks": [
+    {
+      "type": "usp",
+      "name": "Highlight",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "check-circle", "options": [
+          { "value": "check-circle", "label": "Check" }, { "value": "drop", "label": "Drop" }, { "value": "return", "label": "Return" },
+          { "value": "cod", "label": "Cash" }, { "value": "truck", "label": "Truck" }, { "value": "leaf", "label": "Leaf" }
+        ] },
+        { "type": "text", "id": "title", "label": "Title", "default": "100% Combed Cotton" },
+        { "type": "text", "id": "text", "label": "Text", "default": "240 GSM heavy structure" }
+      ]
+    },
+    {
+      "type": "accordion",
+      "name": "Accordion",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Product Details & Craftsmanship" },
+        { "type": "checkbox", "id": "use_description", "label": "Use product description", "default": false },
+        { "type": "richtext", "id": "content", "label": "Content", "default": "<p>Details go here.</p>" }
+      ]
+    }
+  ]
+}
+{% endschema %}

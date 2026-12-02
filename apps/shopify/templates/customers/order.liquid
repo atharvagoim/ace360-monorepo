@@ -1,0 +1,14 @@
+<div class="wrap page-pad">
+  <h1 class="h1">Order {{ order.name }}</h1>
+  <p class="muted">{{ order.created_at | date: '%d %B %Y' }} · {{ order.financial_status_label }} · {{ order.fulfillment_status_label }}</p>
+  <table class="carttable">
+    <thead><tr><th>Product</th><th>Price</th><th>Qty</th><th>Total</th></tr></thead>
+    <tbody>
+      {%- for line_item in order.line_items -%}
+        <tr><td>{{ line_item.title }}</td><td>{{ line_item.final_price | money_without_trailing_zeros }}</td><td>{{ line_item.quantity }}</td><td>{{ line_item.final_line_price | money_without_trailing_zeros }}</td></tr>
+      {%- endfor -%}
+    </tbody>
+  </table>
+  <p class="cartsum__total" style="max-width:320px;margin-left:auto"><span>Total</span><strong>{{ order.total_price | money_without_trailing_zeros }}</strong></p>
+  <p><a href="{{ routes.account_url }}">← Back to account</a></p>
+</div>

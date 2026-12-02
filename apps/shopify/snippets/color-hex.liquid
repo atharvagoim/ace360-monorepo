@@ -1,0 +1,21 @@
+{%- comment -%} Outputs a hex colour for a colour name. Usage: render 'color-hex', name: 'Black' {%- endcomment -%}
+{%- assign c = name | downcase | strip -%}
+{%- case c -%}
+  {%- when 'black' -%}#000000
+  {%- when 'white','off white','off-white' -%}#FFFFFF
+  {%- when 'navy','navy blue' -%}#111B3A
+  {%- when 'dark denim','indigo' -%}#1F3A68
+  {%- when 'blue','royal blue' -%}#1F3A8A
+  {%- when 'light blue','sky blue','sky','light denim' -%}#8CC8EA
+  {%- when 'beige','sand','tan' -%}#D9D2BD
+  {%- when 'cream','ivory','ecru' -%}#F2EBDD
+  {%- when 'olive','olive green' -%}#556B2F
+  {%- when 'green','forest green','dark green' -%}#1F5B3C
+  {%- when 'pink','rose','blush' -%}#F2A6A6
+  {%- when 'lavender','lilac' -%}#D8C8F2
+  {%- when 'grey','gray','charcoal' -%}#555555
+  {%- when 'red' -%}#B5361A
+  {%- when 'brown' -%}#6B4A2F
+  {%- when 'khaki' -%}#B8A77A
+  {%- else -%}#CCCCCC
+{%- endcase -%}
